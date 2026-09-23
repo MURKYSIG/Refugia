@@ -1,13 +1,14 @@
 # Header ----------------------------------------------------------------
 # Project: Refugia
 # File name: 02_data_visualisation.R
-# Last updated: 2025-05-22
+# Last updated: 2026-09-23
 # Author: Lewis A. Jones; Danijela Dimitrijevic
 # Email: LewisA.Jones@outlook.com; danijela.dimitrijevic@fau.de
 # Repository: https://github.com/MURKYSIG/Refugia
 
 # Load libraries --------------------------------------------------------
 library(ggplot2)
+library(grid)
 library(ggpubr)
 library(deeptime)
 
@@ -15,7 +16,7 @@ library(deeptime)
 # Get geological periods
 periods <- data.frame(deeptime::periods)
 # Filter to Ordovician and younger
-periods <- subset(periods, max_age <= 485.4000)
+periods <- subset(periods, max_age <= 486.850)
 # Load reef counts
 reef <- read.csv("data/reef_counts.csv")
 # Load collection counts
@@ -25,7 +26,7 @@ genus <- read.csv("data/genus_counts.csv")
 
 # Setup plot data -------------------------------------------------------
 # Define xlim for plotting
-xlim <- c(485.4000, 2.5800)
+xlim <- c(486.850, 2.5800)
 # Define events for plotting
 events <- data.frame(time = c(445, 372.1500, 260, 252, 201, 179.45, 117.3, 94, 66, 56),
                      text = c("LOME", "F/F", "G/L", "P/T", "T/J", "TOAE", "OAE1a", 
@@ -93,7 +94,6 @@ reef_prop <- ggplot() +
         legend.title = element_blank(),
         panel.grid = element_blank()) +
   coord_geo(height = unit(1.25, "line"), fill = "grey80", lab_color = "black")
-
 
 # Collection plots ------------------------------------------------------
 
@@ -169,25 +169,11 @@ div <- ggplot() +
   coord_geo(height = unit(1.25, "line"), fill = "grey80", lab_color = "black")
 
 # Arrange plots ---------------------------------------------------------
-# p1 <- ggarrange(reef_counts, reef_prop, labels = c("A", "C"),
-#                 nrow = 2, ncol = 1, align = "hv", legend = "none", 
-#                 common.legend = TRUE)
-# p2 <- ggarrange(coll_counts, coll_prop, labels = c("B", "D"), 
-#                 nrow = 2, ncol = 1, align = "hv", legend = "none")
-# # Plot
-# p <- ggarrange(p1, p2)
-# div <- ggarrange(div, labels = "E")
-# p <- ggarrange(p, div, nrow = 2, align = "hv", heights = c(1.75, 1.25))
-# p
-# p1 <- ggarrange(reef_counts, labels = "A", legend = "none", common.legend = TRUE)
-# p2 <- ggarrange(coll_counts, labels = "B", legend = "none", common.legend = TRUE)
-# p3 <- ggarrange(div, labels = "C", common.legend = FALSE)
-# p <- ggarrange(p1, p2, p3, ncol = 1, nrow = 3, heights = c(1, 1, 1), align = "hv")
-# p
-
 p <- ggarrange(reef_counts, coll_counts, div, labels = "AUTO", ncol = 1, align = "hv",
                legend = "bottom",
                legend.grob = get_legend(div))
 # Save
-ggsave("figures/counts.png", plot = p, 
-       dpi = 300, width = 210, height = 297, units = "mm", bg = "white")
+ggsave("figures/counts.pdf", plot = p, 
+       scale = 1.25,
+       dpi = 600, width = 180, height = 210, units = "mm", bg = "white")
+

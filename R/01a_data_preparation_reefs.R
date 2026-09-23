@@ -93,5 +93,6 @@ counts <- pared %>%
   left_join(x = ., y = bins, by = "interval_name")
 
 # Save data -------------------------------------------------------------
+write.csv(pared, "data/pared_process.csv", row.names = FALSE)
 write.csv(bins, "data/time_bins.csv", row.names = FALSE)
 write.csv(counts, "data/reef_counts.csv", row.names = FALSE)
